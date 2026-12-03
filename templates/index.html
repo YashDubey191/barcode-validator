@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barcode and Card Number Validator Lab</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../static/style.css">
+    <!-- Barcode / QR scanning library (from a CDN) -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-inner">
+        <div class="brand"><span class="mark"></span>Check Digit Lab</div>
+        <h1>Barcode &amp; Card Number Validator</h1>
+        <p>Every barcode, bank card and ID number ends with a check digit.
+            Test a number, add a typing mistake, and see what gets caught.</p>
+    </div>
+</header>
+
+<main>
+    <!-- Part 1: check any number -->
+    <section class="card">
+        <div class="card-head">
+            <span class="num">1</span>
+            <div>
+                <h2>Check a number</h2>
+                <p>Scan or type it. The right system is picked automatically.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <input id="number" type="text" inputmode="numeric" placeholder="Enter a number">
+            <button class="ghost" onclick="openScanner('number')">Scan</button>
+            <button class="primary" onclick="checkNumber()">Check</button>
+        </div>
+        <p class="examples">Try
+            <a href="#" onclick="tryNumber('4006381333931'); return false;">4006381333931</a>
+            <a href="#" onclick="tryNumber('036000291452'); return false;">036000291452</a>
+            <a href="#" onclick="tryNumber('4111111111111111'); return false;">4111111111111111</a>
+            <a href="#" onclick="tryNumber('2363'); return false;">2363</a>
+            <a href="#" onclick="tryNumber('4006381333932'); return false;">4006381333932</a>
+        </p>
+
+        <div id="check-result"></div>
+    </section>
+
+    <!-- Part 2: simulate a typing mistake -->
+    <section class="card">
+        <div class="card-head">
+            <span class="num">2</span>
+            <div>
+                <h2>Simulate a typing mistake</h2>
+                <p>Change a digit or swap two, then see which systems notice.</p>
+            </div>
+        </div>
+
+        <div class="pair">
+            <div>
+                <div class="field-label">Valid number</div>
+                <div class="row">
+                    <input id="original" type="text" inputmode="numeric" placeholder="Valid number">
+                    <button class="ghost" onclick="openScanner('original')">Scan</button>
+                </div>
+            </div>
+            <div>
+                <div class="field-label">
+                    With a mistake
+                    <a href="#" onclick="copyOriginal(); return false;">copy valid number</a>
+                </div>
+                <div class="row">
+                    <input id="modified" type="text" inputmode="numeric" placeholder="Number with mistake">
+                    <button class="ghost" onclick="openScanner('modified')">Scan</button>
+                </div>
+            </div>
+        </div>
+
+        <button class="primary wide" onclick="compareNumbers()">Test the mistake</button>
+        <p class="examples">Try
+            <a href="#" onclick="tryPair('4006381333931', '4006381333921'); return false;">one wrong digit</a>
+            <a href="#" onclick="tryPair('4006381333931', '0406381333931'); return false;">swap 4 and 0</a>
+            <a href="#" onclick="tryPair('4006381333931', '4006831333931'); return false;">swap 3 and 8</a>
+            <a href="#" onclick="tryPair('1234095', '1234905'); return false;">09 to 90</a>
+        </p>
+
+        <div id="compare-result"></div>
+    </section>
+</main>
+
+<footer>Python + Flask &middot; HTML, CSS and JavaScript</footer>
+
+<!-- Scanner pop-up: camera or image upload -->
+<div id="scanner" class="modal hidden">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3>Scan a barcode or QR code</h3>
+            <button class="close" onclick="closeScanner()">&times;</button>
+        </div>
+
+        <div class="scan-options">
+            <button class="ghost" onclick="useCamera()">Use camera</button>
+            <label class="upload">
+                Upload image
+                <input type="file" accept="image/*" onchange="scanImage(this)">
+            </label>
+        </div>
+
+        <div id="reader"></div>
+        <p id="scan-message"></p>
+    </div>
+</div>
+
+<script src="../static/script.js"></script>
+</body>
+</html>

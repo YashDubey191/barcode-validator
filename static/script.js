@@ -4,6 +4,40 @@
 
 
 // ---------------------------------------------------------------
+// Welcome screen: the name is saved in the browser's localStorage
+// ---------------------------------------------------------------
+function showName() {
+    const name = localStorage.getItem("userName");
+    if (name) {
+        document.getElementById("hello-name").textContent = name;
+        document.getElementById("welcome").classList.add("hidden");
+    } else {
+        document.getElementById("welcome").classList.remove("hidden");
+        document.getElementById("name-input").focus();
+    }
+}
+
+function saveName(event) {
+    event.preventDefault();              // stop the form from reloading the page
+    const name = document.getElementById("name-input").value.trim();
+    if (name === "") {
+        document.getElementById("name-input").focus();
+        return;
+    }
+    localStorage.setItem("userName", name);
+    showName();
+}
+
+function changeName() {
+    document.getElementById("name-input").value = localStorage.getItem("userName") || "";
+    localStorage.removeItem("userName");
+    showName();
+}
+
+showName();   // runs when the page loads
+
+
+// ---------------------------------------------------------------
 // Send JSON to Python and get JSON back
 // ---------------------------------------------------------------
 async function sendToPython(url, data) {

@@ -11,12 +11,41 @@
 </head>
 <body>
 
+<!-- Welcome screen: shown until a name is saved in localStorage -->
+<div id="welcome" class="welcome hidden">
+    <div class="welcome-box">
+        <div class="brand"><span class="mark"></span>Check Digit Lab</div>
+        <h1>Welcome!</h1>
+        <p>Before we start, what is your name?</p>
+        <form onsubmit="saveName(event)">
+            <input id="name-input" type="text" placeholder="Your name" maxlength="30" autocomplete="off">
+            <button class="primary" type="submit">Continue</button>
+        </form>
+    </div>
+</div>
+
 <header class="hero">
     <div class="hero-inner">
-        <div class="brand"><span class="mark"></span>Check Digit Lab</div>
-        <h1>Barcode &amp; Card Number Validator</h1>
-        <p>Every barcode, bank card and ID number ends with a check digit.
-            Test a number, add a typing mistake, and see what gets caught.</p>
+        <div class="hero-text">
+            <p class="hello">Hello, <b id="hello-name"></b>
+                <a href="#" onclick="changeName(); return false;">change</a></p>
+            <div class="brand"><span class="mark"></span>Check Digit Lab</div>
+            <h1>Barcode &amp; Card Number <span>Validator</span></h1>
+            <p>Every barcode, bank card and ID number ends with a check digit.
+                Test a number, add a typing mistake, and see what gets caught.</p>
+            <div class="algos">
+                <span>EAN-13</span><span>UPC-A</span><span>Luhn</span><span>Verhoeff</span>
+            </div>
+        </div>
+
+        <!-- Decorative barcode label (pure CSS) -->
+        <div class="hero-art" aria-hidden="true">
+            <div class="label-card">
+                <div class="bars"></div>
+                <div class="label-digits">4 006381 33393<b>1</b></div>
+            </div>
+            <div class="float-badge">&#10003; Valid EAN-13</div>
+        </div>
     </div>
 </header>
 
@@ -33,7 +62,10 @@
 
         <div class="row">
             <input id="number" type="text" inputmode="numeric" placeholder="Enter a number">
-            <button class="ghost" onclick="openScanner('number')">Scan</button>
+            <button class="ghost" onclick="openScanner('number')">
+                <svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>
+                Scan
+            </button>
             <button class="primary" onclick="checkNumber()">Check</button>
         </div>
         <p class="examples">Try
@@ -62,7 +94,10 @@
                 <div class="field-label">Valid number</div>
                 <div class="row">
                     <input id="original" type="text" inputmode="numeric" placeholder="Valid number">
-                    <button class="ghost" onclick="openScanner('original')">Scan</button>
+                    <button class="ghost" onclick="openScanner('original')">
+                        <svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>
+                        Scan
+                    </button>
                 </div>
             </div>
             <div>
@@ -72,7 +107,10 @@
                 </div>
                 <div class="row">
                     <input id="modified" type="text" inputmode="numeric" placeholder="Number with mistake">
-                    <button class="ghost" onclick="openScanner('modified')">Scan</button>
+                    <button class="ghost" onclick="openScanner('modified')">
+                        <svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>
+                        Scan
+                    </button>
                 </div>
             </div>
         </div>
@@ -100,8 +138,12 @@
         </div>
 
         <div class="scan-options">
-            <button class="ghost" onclick="useCamera()">Use camera</button>
-            <label class="upload">
+            <button class="option" onclick="useCamera()">
+                <svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                Use camera
+            </button>
+            <label class="option">
+                <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
                 Upload image
                 <input type="file" accept="image/*" onchange="scanImage(this)">
             </label>

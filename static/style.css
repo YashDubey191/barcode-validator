@@ -18,9 +18,18 @@
     box-sizing: border-box;
 }
 
+/* Dark grid with amber glow behind the whole page */
 body {
     margin: 0;
-    background: var(--paper);
+    min-height: 100vh;
+    background:
+        radial-gradient(700px 360px at 85% 8%, rgba(245, 179, 1, 0.20), transparent 70%),
+        radial-gradient(600px 340px at 5% 60%, rgba(245, 179, 1, 0.09), transparent 70%),
+        radial-gradient(700px 360px at 95% 100%, rgba(245, 179, 1, 0.08), transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 36px 36px,
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 36px 36px,
+        var(--ink);
+    background-attachment: fixed;
     color: var(--ink);
     font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
     font-size: 16px;
@@ -133,13 +142,7 @@ svg {
     position: relative;
     overflow: hidden;
     color: white;
-    padding: 56px 24px 130px;
-    background:
-        radial-gradient(600px 300px at 85% 20%, rgba(245, 179, 1, 0.22), transparent 70%),
-        radial-gradient(500px 260px at 10% 110%, rgba(245, 179, 1, 0.10), transparent 70%),
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 36px 36px,
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 36px 36px,
-        var(--ink);
+    padding: 56px 24px 44px;
 }
 
 .hero-inner {
@@ -280,7 +283,7 @@ svg {
 main {
     position: relative;
     max-width: 880px;
-    margin: -86px auto 0;
+    margin: 0 auto;
     padding: 0 24px;
 }
 
@@ -478,7 +481,7 @@ button:active,
 
 footer {
     text-align: center;
-    color: var(--muted);
+    color: #80858f;
     font-size: 13px;
     padding: 6px 0 40px;
 }
@@ -898,7 +901,7 @@ details p {
 
 @media (max-width: 620px) {
     .hero {
-        padding: 38px 18px 110px;
+        padding: 38px 18px 32px;
     }
 
     .hero h1 {
